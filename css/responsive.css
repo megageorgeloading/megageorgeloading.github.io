@@ -1,0 +1,294 @@
+/* V1.0.3 — Tablet 01: cabecera e Inicio. */
+.menu-toggle { display: none; }
+.site-header { flex-wrap: wrap; }
+.site-header nav { flex: 0 0 auto; max-width: 100%; }
+.site-header nav ul { flex-wrap: nowrap; }
+.site-header nav a { white-space: nowrap; }
+/* Tablet y móvil: por anchura o entrada táctil en ventana estrecha. */
+@media (max-width: 600px), (max-width: 1023px) and (pointer: coarse), (min-width: 601px) and (max-width: 850px) {
+  .site-header { padding: 2rem var(--margin-tablet); align-items: center; flex-wrap: nowrap; }
+  .site-header .site-logo { flex: 0 1 43%; max-width: 20rem; }
+  .menu-toggle { display: grid; place-items: center; flex: 0 0 64px; width: 64px; height: 64px; margin: -8px -12px -8px 0; padding: 0; border: 0; background: transparent; color: var(--color-text); cursor: pointer; }
+  .site-header nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--color-header-background); padding: 1rem var(--margin-tablet) 2rem; font-size: var(--font-size-t04); }
+  .site-header.menu-open nav { display: block; }
+  .site-header nav ul { flex-direction: column; gap: .75rem; }
+  body:has(#inicio:not([hidden])) main { padding-inline: 0; }
+  #inicio { min-height: calc(100svh - 112px); display: flex; flex-direction: column; justify-content: space-between; padding: clamp(3rem, 19vh, 12rem) 0 clamp(2rem, 7vh, 5rem); gap: 3rem; }
+  #inicio h1 { width: 70%; margin: 0 0 0 auto; }
+  #inicio > p:last-child { max-width: 64ch; margin: 0 clamp(2rem, 8.3vw, 4rem); font-size: var(--font-size-t05); }
+}
+@media (max-width: 600px) {
+  .site-header { padding-inline: var(--margin-mobile); }
+  .site-header nav { padding-inline: var(--margin-mobile); }
+  #inicio > p:last-child { margin-inline: var(--margin-mobile); }
+}
+
+/* Tablet 02 — correcciones de composición, sin alterar desktop. */
+@media (min-width: 601px) and (max-width: 850px), (min-width: 601px) and (max-width: 1023px) and (pointer: coarse) {
+  :root { --tablet-inset: clamp(3rem, 8.3vw, 5rem); }
+  main { padding-inline: var(--tablet-inset); }
+  .site-header { padding: 1.5rem var(--tablet-inset); }
+  .site-header .site-logo { flex: 0 0 9rem; max-width: 9rem; }
+  body:has(#inicio:not([hidden])) .site-header .site-logo { flex-basis: 43%; max-width: 20rem; }
+  .site-header nav { padding: .25rem var(--tablet-inset) 1rem; }
+  .site-header nav ul { gap: .15rem; }
+  .site-header nav a { line-height: 1.35; }
+  #inicio { padding-top: max(11rem, 19vh); min-height: calc(100svh - 96px); }
+  #inicio h1 { width: 76%; }
+  #perfil, #formacion, #contacto, #proyectos, .project-details > article { padding-top: 2.5rem; padding-bottom: 3rem; }
+  main > section > h2 { margin-bottom: 1.75rem; }
+  #perfil p, .project-content p { margin-bottom: 1rem; }
+  #perfil h3 { margin-top: 2.5rem; }
+  #proyectos { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); column-gap: 1.5rem; align-items: end; }
+  #proyectos h2 { grid-column: 1 / -1; }
+  #proyectos .project-list { margin: 0; line-height: 1.35; }
+  #proyectos .project-list li { margin-bottom: .35rem; }
+  #proyectos .project-list li:last-child { margin-bottom: 0; }
+  #proyectos .video-trigger { width: 100%; margin: 0; }
+  .project-details > article { --project-tab: 9rem; display: grid; grid-template-columns: 2.75rem minmax(0,1fr); column-gap: 1rem; row-gap: 1rem; align-items: start; }
+  .project-details h2 { grid-column: 2; grid-row: 1; margin: 0 0 .75rem var(--project-tab); text-wrap: wrap; }
+  .project-content { grid-column: 2; grid-row: 2; }
+  .project-content dl { grid-template-columns: var(--project-tab) minmax(0,1fr); column-gap: 0; }
+  .project-back { grid-column: 1; grid-row: 1; }
+  .project-next { grid-column: 1; grid-row: 2; align-self: end; }
+  #formacion ul { list-style: none; padding: 0; }
+  #contacto .firma-emocional { width: 85%; }
+}
+@media (max-width: 600px) {
+  .site-header .site-logo { flex: 0 0 8rem; max-width: 8rem; }
+  body:has(#inicio:not([hidden])) .site-header .site-logo { flex-basis: 43%; max-width: 20rem; }
+  .site-header nav ul { gap: .15rem; }
+  #inicio { padding-top: max(11rem, 19vh); }
+}
+
+/* Tablet 03 — títulos editoriales y firma al pie. */
+@media (min-width: 601px) and (max-width: 850px), (min-width: 601px) and (max-width: 1023px) and (pointer: coarse) {
+  .site-header { padding-top: 2.25rem; padding-bottom: 1.5rem; }
+  .project-details h2 { margin-left: 0; text-align: left; text-wrap: wrap; }
+  .project-details h2 .project-secondary { display: block; margin: .35em 0 0; text-align: left; white-space: normal; }
+  #contacto { min-height: calc(100svh - 120px); display: flex; flex-direction: column; }
+  #contacto .section-content { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+  #contacto .firma-emocional { width: 72%; height: auto; margin: auto auto 3rem; padding-top: 2rem; }
+}
+
+/* Tablet 04 — aire en la cabecera de Inicio. */
+@media (min-width: 601px) and (max-width: 850px), (min-width: 601px) and (max-width: 1023px) and (pointer: coarse) {
+  body:has(#inicio:not([hidden])) .site-header { padding-top: 3.25rem; }
+  body:has(#inicio:not([hidden])) .site-header .site-logo { flex: 0 1 36%; max-width: 17rem; }
+  #inicio { min-height: calc(100svh - 128px); }
+}
+
+/* Tablet 06 — sangría exclusiva del contenido; títulos intactos. */
+@media (min-width: 601px) and (max-width: 850px), (min-width: 601px) and (max-width: 1023px) and (pointer: coarse) {
+  :root { --tablet-rail: 3.75rem; }
+  #perfil > .section-content, #formacion > .section-content { padding-inline-start: var(--tablet-rail); }
+  #contacto > .section-content > p { margin-inline-start: var(--tablet-rail); }
+  #proyectos { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  #proyectos .project-list { grid-column: 1; padding-inline-start: var(--tablet-rail); }
+  #proyectos .video-trigger { grid-column: 1; justify-self: end; width: min(100%, 16rem); margin-top: 1rem; }
+  #contacto .firma-emocional { transform: none; }
+}
+
+/* Tablet 07 — límite derecho en el inicio del icono hamburguesa.
+   Botón 64px, SVG 40px centrado, margen derecho -12px: 40px de reserva. */
+@media (min-width: 601px) and (max-width: 850px), (min-width: 601px) and (max-width: 1023px) and (pointer: coarse) {
+  :root { --tablet-right-rail: 40px; }
+  #perfil > .section-content, #formacion > .section-content,
+  #proyectos .project-list { padding-inline-end: var(--tablet-right-rail); }
+  #contacto > .section-content > p { margin-inline-end: var(--tablet-right-rail); max-width: calc(100% - var(--tablet-rail) - var(--tablet-right-rail)); }
+  #proyectos .video-trigger { margin-inline-end: var(--tablet-right-rail); width: min(calc(100% - var(--tablet-rail) - var(--tablet-right-rail)), 16rem); }
+  .project-details > article { padding-inline-end: var(--tablet-right-rail); }
+}
+
+/* Tablet 08 — Inicio: caja de lectura común; vídeo bajo el listado. */
+@media (min-width: 601px) and (max-width: 850px), (min-width: 601px) and (max-width: 1023px) and (pointer: coarse) {
+  #inicio > p:last-child {
+    margin-inline-start: calc(var(--tablet-inset) + var(--tablet-rail));
+    margin-inline-end: calc(var(--tablet-inset) + var(--tablet-right-rail));
+  }
+  #proyectos .video-trigger {
+    grid-row: 3;
+    justify-self: start;
+    margin-inline-start: var(--tablet-rail);
+    margin-inline-end: 0;
+  }
+}
+
+/* Tablet 10 — alineación del texto de Inicio, sin excepciones tipográficas. */
+@media (min-width: 601px) and (max-width: 850px), (min-width: 601px) and (max-width: 1023px) and (pointer: coarse) {
+  #inicio > p:last-child {
+    align-self: stretch;
+    max-width: none;
+    text-align: right;
+  }
+}
+
+/* Móvil 01 — At a glance: Inicio y cabecera. */
+@media (max-width: 600px) {
+  .site-header { padding: 2.25rem var(--margin-mobile) 1rem; gap: .75rem; align-items: center; }
+  .site-header .site-logo { flex: 0 1 7.5rem; max-width: 7.5rem; }
+  body:has(#inicio:not([hidden])) .site-header .site-logo { flex: 0 1 56%; max-width: 12.5rem; }
+  .menu-toggle { width: 48px; height: 48px; flex-basis: 48px; margin: 0 -6px 0 0; }
+  .menu-toggle svg { width: 30px; height: 24px; }
+  .site-header nav { padding: .25rem var(--margin-mobile) .75rem; font-size: 1.125rem; }
+  .site-header nav ul { gap: 0; }
+  .site-header nav a { display: flex; align-items: center; min-height: 44px; line-height: 1.25; }
+  #inicio { min-height: calc(100svh - 100px); display: grid; grid-template-rows: minmax(0,1fr) auto minmax(0,.7fr) auto; gap: 0; padding: 12rem 0 clamp(2rem, 10svh, 5rem); }
+  #inicio h1 { grid-row: 2; width: 92%; max-width: none; margin: 0 0 0 auto; }
+  #inicio > p:last-child { grid-row: 4; margin: 1.5rem clamp(1.5rem,9.5vw,3rem) 0; max-width: none; font-size: clamp(1rem,4.35vw,1.25rem); line-height: 1.4; text-align: left; }
+}
+
+/* Móvil 02 — escala propia y aire editorial. */
+.cv-view-mobile { display: none !important; }
+@media (max-width: 600px) {
+  :root {
+    --margin-mobile: clamp(1.75rem, 8.2vw, 2.5rem);
+    --font-size-t01: 2rem;
+    --font-size-t02: 1.5rem;
+    --font-size-t03: 1.25rem;
+    --font-size-t04: 1.125rem;
+    --font-size-t05: 1.0625rem;
+    --font-size-t06: 1rem;
+  }
+  main { padding-inline: var(--margin-mobile); }
+  main > section, .project-details > article { padding-block: 2.5rem 3rem; }
+  main > section > h2 { margin-bottom: 1.5rem; }
+  #inicio > p:last-child { margin-inline: var(--margin-mobile); font-size: var(--font-size-t05); line-height: 1.55; }
+  #inicio h1 { width: 92%; margin-right: 0; }
+  #perfil p, .project-content p { margin-bottom: 1rem; }
+  #perfil h3 { margin-top: 2rem; }
+  #formacion ul { list-style: none; padding: 0; }
+  #formacion h3 { margin-top: 2rem; }
+  #formacion h4 { margin-top: 1.5rem; }
+  #contacto .firma-emocional { width: 90%; height: auto; margin: 4rem auto 0; }
+  #contacto .cv-download-desktop { display: none !important; }
+  #contacto .cv-view-mobile { display: inline-block !important; }
+}
+
+/* Móvil 03 — diagramación original, cabecera dinámica y ventana de menú. */
+.mobile-section-title, .mobile-home-link { display: none; }
+@media (max-width: 600px) {
+  :root { --margin-mobile: 1.5rem; --font-size-t06: 1.3125rem; }
+  .site-header { padding: 1.25rem var(--margin-mobile) 1rem; min-height: 88px; transition: none; }
+  .site-header { transform: translateY(var(--header-offset, 0px)); opacity: var(--header-opacity, 1); }
+  .site-header:has(:focus-visible), .site-header.menu-open { transform: none; opacity: 1; }
+  .site-header:not([data-section="inicio"]) .site-logo { display: none; }
+  .site-header:not([data-section="inicio"]) .mobile-section-title { display: block; order: -1; font-size: clamp(2rem, 10vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -.035em; }
+  .site-header[data-section="perfil"] .mobile-section-title { color: #FF006E; }
+  .site-header[data-section="proyectos"] .mobile-section-title { color: #006D77; }
+  .site-header[data-section="formacion"] .mobile-section-title { color: #FB5607; }
+  .site-header[data-section="contacto"] .mobile-section-title { color: #AACC00; }
+  main > section:not(#inicio) > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+  main > section:not(#inicio), .project-details > article { padding-top: 2rem; }
+  #perfil p, .project-content p, #formacion { font-size: var(--font-size-t06); line-height: 1.5; }
+  #inicio { padding-top: clamp(3rem, 12svh, 7rem); min-height: calc(100svh - 88px); }
+  .site-header nav { display: block; position: absolute; top: 0; left: 0; right: 0; max-width: none; background: #EEF5DB; padding: 6rem 16% 3rem; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 250ms ease, visibility 250ms; }
+  .site-header.menu-open nav { opacity: 1; visibility: visible; pointer-events: auto; }
+  .site-header nav ul { gap: .25rem; }
+  .site-header nav a, .site-header nav a[aria-current] { color: #4B3621 !important; font-size: 1.75rem; font-weight: 700; }
+  .mobile-home-link { display: list-item; }
+  .menu-toggle { position: relative; z-index: 2; }
+  .menu-open .menu-toggle svg { visibility: hidden; }
+  .menu-open .menu-toggle::after { content: 'X'; position: absolute; font-size: 2.25rem; font-weight: 700; }
+  #contacto .firma-emocional { display: block; margin-inline: auto; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .site-header, .site-header nav { transition: none; }
+}
+
+/* Móvil 04 — guía única y jerarquía uniforme de las trece fichas. */
+@media (max-width: 600px) {
+  .project-details > article {
+    --mobile-project-title: min(1.725rem, 6.555vw);
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: 0;
+    text-align: left;
+  }
+  .project-details > article > h2 {
+    margin-inline: 0;
+    font-size: var(--mobile-project-title);
+    white-space: nowrap;
+    text-wrap: nowrap;
+    text-align: left;
+  }
+  .project-details > article > h2 .project-secondary {
+    display: block;
+    margin: .35em 0 0;
+    font-size: var(--font-size-t05);
+    white-space: normal;
+    text-wrap: wrap;
+    text-align: left;
+  }
+  .project-details .project-content { margin-inline: 0; padding-inline: 0; }
+  .project-details .project-content dl {
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: 0;
+    padding-inline: 0;
+    row-gap: .2rem;
+  }
+  .project-details .project-content dl > dt,
+  .project-details .project-content dl > dd {
+    font-size: var(--font-size-t06);
+    line-height: 1.5;
+    margin-inline: 0;
+    text-align: left;
+  }
+  .project-details .project-content dl > dt { font-weight: 400; }
+  .project-details .project-content dl > dd { font-weight: 700; }
+  .project-details .project-arrow {
+    justify-content: flex-start;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+  /* Compensa el espacio interno del trazado SVG (5/32 de su ancho). */
+  .project-details .project-back svg { transform: translateX(-15.625%); }
+  .project-details .project-next svg { transform: translateX(-21.875%); }
+}
+
+/* Móvil 05 — conservar el título original en desktop y tablet. */
+@media (min-width: 601px) {
+  #caracas-pop-festival-titulo .project-secondary { display: inline; font: inherit; color: inherit; margin: 0; letter-spacing: inherit; }
+}
+
+/* Móvil 09 — carnet inmersivo y áreas seguras */
+.contact-card:not([open]) { display:none; }
+@media (max-width:600px) {
+  .site-header { padding-top:calc(1.25rem + env(safe-area-inset-top,0px)); padding-left:max(var(--margin-mobile),env(safe-area-inset-left,0px)); padding-right:max(var(--margin-mobile),env(safe-area-inset-right,0px)); }
+  .site-header nav { padding-top:calc(6rem + env(safe-area-inset-top,0px)); }
+  main { padding-bottom:env(safe-area-inset-bottom,0px); }
+  #inicio { min-height:calc(100svh - 88px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)); }
+  .contact-card[open] { position:fixed; inset:0; margin:0; padding:0; border:0; border-radius:0; width:100%; max-width:none; height:100vh; height:100dvh; max-height:none; box-sizing:border-box; overflow:auto; background:linear-gradient(155deg,#4b3621,#24180f 88%); color:#eef5db; display:grid; grid-template-rows:max(11.74%,calc(env(safe-area-inset-top,0px) + 44px)) minmax(0,1.69fr) minmax(76px,1fr) max(12.62%,calc(env(safe-area-inset-bottom,0px) + 52px)); }
+  .contact-card::backdrop { background:#24180f; }
+  .contact-card::before { content:''; position:absolute; left:0; top:6.7%; width:2.3%; height:23%; border-radius:0 12px 12px 0; background:#aacc00; pointer-events:none; }
+  .contact-card-close { position:absolute; z-index:2; top:max(calc(7.4% - 22px),env(safe-area-inset-top,0px)); right:max(6.4%,env(safe-area-inset-right,0px)); width:44px; height:44px; display:grid; place-items:center; background:none; border:0; padding:0; cursor:pointer; }
+  .contact-card-close img { width:20px; height:20px; }
+  .contact-card-hero { grid-row:2; width:100%; height:100%; min-height:0; object-fit:contain; object-position:right bottom; }
+  .contact-card-actions { grid-row:3; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.8%; padding-inline:max(3.8%,env(safe-area-inset-left,0px)) max(3.8%,env(safe-area-inset-right,0px)); align-items:center; }
+  .contact-card-actions a { display:grid; place-items:center; min-height:44px; transform:none!important; }
+  .contact-card-actions img { width:100%; max-height:120px; object-fit:contain; }
+  .contact-card-actions a:active { opacity:.7; }
+  .contact-card-footer { grid-row:4; position:relative; background:#ff006e; display:flex; align-items:center; justify-content:space-between; padding:0 max(12%,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(13%,env(safe-area-inset-left,0px)); }
+  .contact-card-location { width:83px; height:auto; }
+  .contact-card-linkedin { width:44px; height:44px; display:grid; place-items:center; background:none; border:0; padding:0; cursor:help; }
+  .contact-card-linkedin img { width:32px; opacity:.35; }
+  .contact-card-tip { position:absolute; right:5%; bottom:100%; padding:.45rem .65rem; background:#fff; color:#4b3621; border-radius:.4rem; font-size:.8rem; opacity:0; visibility:hidden; pointer-events:none; }
+  .contact-card-linkedin:focus-visible + .contact-card-tip,.contact-card-linkedin[aria-expanded="true"] + .contact-card-tip { opacity:1; visibility:visible; }
+  .contact-card a:focus-visible,.contact-card button:focus-visible { outline:2px solid #aacc00; outline-offset:3px; }
+  html:has(.contact-card[open]) { overflow:hidden; }
+}
+
+/* Tablet 11 — menú superpuesto, sin alterar la diagramación de las páginas. */
+@media (min-width: 601px) and (max-width: 850px), (min-width: 601px) and (max-width: 1023px) and (pointer: coarse) {
+  .site-header nav { display:block; position:absolute; top:0; left:0; right:0; max-width:none; background:#EEF5DB; padding:calc(6rem + env(safe-area-inset-top,0px)) 16% 3rem; opacity:0; visibility:hidden; pointer-events:none; transition:opacity 250ms ease, visibility 250ms; max-height:100dvh; overflow-y:auto; box-sizing:border-box; }
+  .site-header.menu-open nav { opacity:1; visibility:visible; pointer-events:auto; }
+  .site-header nav ul { gap:.25rem; }
+  .site-header nav a, .site-header nav a[aria-current] { color:#4B3621 !important; font-size:1.75rem; font-weight:700; display:flex; align-items:center; min-height:44px; }
+  .mobile-home-link { display:list-item; }
+  .menu-toggle { position:relative; z-index:2; }
+  .menu-open .menu-toggle svg { visibility:hidden; }
+  .menu-open .menu-toggle::after { content:'X'; position:absolute; font-size:2.25rem; font-weight:700; }
+  .site-header { padding-top:calc(2.25rem + env(safe-area-inset-top,0px)); padding-left:max(var(--tablet-inset),env(safe-area-inset-left,0px)); padding-right:max(var(--tablet-inset),env(safe-area-inset-right,0px)); }
+  body:has(#inicio:not([hidden])) .site-header { padding-top:calc(3.25rem + env(safe-area-inset-top,0px)); }
+}
+@media (prefers-reduced-motion: reduce) { .site-header nav { transition:none; } }

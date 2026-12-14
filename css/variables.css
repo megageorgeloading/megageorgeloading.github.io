@@ -1,0 +1,83 @@
+/* CVW V1.0.1 — Sistema de diseño */
+/* Tipografías locales */
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/inter-variable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/inter-italic-variable.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  /* 01. Paleta original */
+  --palette-light-blue: #B8D8D8; /* Azul Nácar */
+  --palette-magenta: #FF006E; /* Magenta Soho */
+  --palette-blue-gray: #4F6367; /* Gris ¡plomo! */
+  --palette-brown: #4B3621; /* Marrón Arábica */
+  --palette-muted-teal: #7A9E9F; /* Verde Mentholiptus */
+  --palette-teal: #006D77; /* Azul Fjord */
+  --palette-cream: #EEF5DB; /* Verde Citrön */
+  --palette-lime: #AACC00; /* Verde Wasabi */
+  --palette-light-orange: #FF9654; /* Naranja Lechosa */
+  --palette-orange: #FB5607; /* Naranja Fisterra */
+  --palette-white: #FFFFFF; /* Blanco Silencio */
+  --palette-transparent: transparent;
+
+  /* 02. Roles cromáticos: configuración inicial */
+  --color-background: var(--palette-white);
+  --color-text: var(--palette-brown);
+  --color-accent1: var(--palette-lime);
+  --color-accent2: var(--palette-magenta);
+  --color-accent3: var(--palette-light-blue);
+  --color-accent4: var(--palette-orange);
+
+
+
+  --color-arrow: var(--color-accent4);
+  --color-header-background: var(--color-background);
+  --color-focus: var(--color-text);
+
+  /* 03. Familias tipográficas */
+  --font-inter: 'Inter', sans-serif;
+
+
+  /* Escala tipográfica aprobada: raíz de 16 px por defecto. */
+  --font-size-t01: 3.25rem;
+  --font-size-t02: 2.10rem;
+  --font-size-t03: 1.75rem;
+  --font-size-t04: 1.60rem;
+  --font-size-t05: 1.50rem;
+  --font-size-t06: 1.45rem;
+
+  --layout-rem: 1rem;
+  --desktop-edge: 4.2vw;
+  --section-profile: var(--color-accent2);
+  --section-projects: var(--palette-teal);
+  --section-training: var(--color-accent4);
+  --section-contact: var(--color-accent1);
+
+  /* 04. Márgenes de referencia; aplicación en responsive.css */
+  --margin-tablet: 2rem;
+  --margin-mobile: 1.5rem;
+
+  /* 05. Interacciones */
+  --hover-scale: 1.08;
+  /* Duración provisional, pendiente de validación visual. */
+  --transition-duration: 180ms;
+  --transition-easing: ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --hover-scale: 1;
+    --transition-duration: 0ms;
+  }
+}
+
+@media (min-width: 1024px) { :root { --layout-rem: 1.15rem; } }
